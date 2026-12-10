@@ -105,7 +105,7 @@ onUnmounted(() => {
 
     <template #nav-bar-content-before>
       <div class="site-topbar">
-        <a class="brand" href="/">
+        <a class="brand" href="/" target="_self">
           <span class="brand-mark" aria-hidden="true">✳</span>
           <span>cschengliang</span>
           <span class="site-label">技术博客</span>
@@ -129,6 +129,15 @@ onUnmounted(() => {
           <span class="meta-sep" aria-hidden="true">·</span>
           <time :datetime="articleMeta.date">{{ articleMeta.date }}</time>
         </template>
+      </div>
+    </template>
+
+    <template #not-found>
+      <div class="not-found-box">
+        <p class="not-found-code">404</p>
+        <h1>页面不存在</h1>
+        <p class="not-found-desc">当前链接已移除或地址有误。</p>
+        <a class="not-found-link" href="/" target="_self">返回首页</a>
       </div>
     </template>
   </DefaultTheme.Layout>
