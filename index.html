@@ -15,8 +15,8 @@
 })()
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="cschengliang 的技术博客，记录 Android Framework、Binder IPC、输入系统与源码阅读实践。">
-<meta name="theme-color" content="#fdfdfb">
+<meta name="description" content="cschengliang 的技术博客，记录 Android Framework、Binder IPC、输入系统、性能优化与源码阅读实践。">
+<meta name="theme-color" content="#faf9f5">
 <title>技术博客 · cschengliang</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://cschengliang.github.io/">
@@ -24,28 +24,641 @@
 <meta property="og:site_name" content="cschengliang">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="技术博客 · cschengliang">
-<meta property="og:description" content="cschengliang 的技术博客，记录 Android Framework、Binder IPC、输入系统与源码阅读实践。">
+<meta property="og:description" content="cschengliang 的技术博客，记录 Android Framework、Binder IPC、输入系统、性能优化与源码阅读实践。">
 <meta property="og:url" content="https://cschengliang.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="技术博客 · cschengliang">
-<meta name="twitter:description" content="cschengliang 的技术博客，记录 Android Framework、Binder IPC、输入系统与源码阅读实践。">
+<meta name="twitter:description" content="cschengliang 的技术博客，记录 Android Framework、Binder IPC、输入系统、性能优化与源码阅读实践。">
 <style>
-:root{color-scheme:light;--bg:#fdfdfb;--ink:#30302e;--muted:#72726b;--line:#e9e8e2;--accent:#a6533b;--soft:#f5eee8;--hover:#f3f2ee;--sidelink:#64645e;--faint:#8a8981;--notice:#f6f5f0;--crumb:#b4b1a8;--arrow:#a49d92}html.dark{color-scheme:dark;--bg:#1a1918;--ink:#eeece5;--muted:#bcb8af;--line:#36342f;--accent:#d4a27f;--soft:rgba(212,162,127,.16);--hover:#292723;--sidelink:#bcb8af;--faint:#99958b;--notice:#22211f;--crumb:#99958b;--arrow:#99958b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;min-width:1060px;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a:hover{color:var(--accent)}header{height:65px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}.topbar{max-width:1440px;padding:0 40px;margin:auto;height:100%;display:flex;align-items:center;gap:38px}.brand{font-size:17px;font-weight:650;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}.brand-mark{color:var(--accent);font-size:27px}.site-label{font-size:12px;font-weight:400;color:var(--muted);padding-left:14px;border-left:1px solid var(--line);letter-spacing:0}.topnav{display:flex;gap:25px;align-items:center;margin-left:auto;font-size:13px}.topnav .active{color:var(--accent)}.docs-button{border:1px solid var(--line);border-radius:6px;padding:5px 13px}.layout{display:grid;grid-template-columns:218px minmax(520px,1fr) 170px;gap:42px;max-width:1440px;padding:0 40px;margin:auto}.sidebar{position:sticky;top:65px;height:calc(100vh - 65px);padding:30px 18px 24px 0;border-right:1px solid var(--line);overflow:auto}.nav-group{margin-bottom:24px}.nav-label{font-size:12px;font-weight:600;margin:0 0 8px;padding:0 11px}.sidebar a{display:block;color:var(--sidelink);padding:6px 11px;border-radius:5px;font-size:13px;line-height:1.6}.sidebar a:hover{background:var(--hover);color:var(--ink)}.sidebar a.current{background:var(--soft);color:var(--accent);font-weight:550}.sidebar .small{font-size:11px;color:var(--faint);border-top:1px solid var(--line);padding:16px 11px;margin-top:30px}main{padding:32px 0 24px;min-width:0}.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:15px}.breadcrumb span{padding:0 9px;color:var(--crumb)}.eyebrow{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:7px}h1{font-size:32px;line-height:1.35;letter-spacing:-1px;margin:0 0 13px;font-weight:650}.lead{margin:0;color:var(--muted);font-size:14px;line-height:1.85}.intro{padding-bottom:22px;border-bottom:1px solid var(--line)}.topic-tags{display:flex;gap:8px;margin-top:16px}.tag{font-size:11px;line-height:1.5;padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}.notice{display:flex;gap:12px;background:var(--notice);border:1px solid var(--line);border-radius:6px;margin:22px 0 26px;padding:12px 15px;font-size:13px}.notice .icon{color:var(--accent);font-weight:700}.notice a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}section{scroll-margin-top:85px;margin-top:26px}.section-heading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}h2{font-size:19px;letter-spacing:-.3px;margin:0;font-weight:600}.count{font-size:11px;color:var(--muted)}.article{display:block;padding:15px 0;border-bottom:1px solid var(--line)}.article:hover h3{color:var(--accent)}.article-head{display:flex;align-items:center;gap:12px;justify-content:space-between}h3{font-size:14px;line-height:1.65;font-weight:600;margin:0;transition:color .15s}.article .arrow{font-size:16px;color:var(--arrow)}.theme-toggle{border:1px solid var(--line);border-radius:6px;padding:5px 13px;background:transparent;color:var(--ink);font:13px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer}.theme-toggle:hover{color:var(--accent)}.article p{font-size:12px;color:var(--muted);line-height:1.8;margin:4px 25px 0 0}.reading{padding:15px 17px;border:1px solid var(--line);border-radius:6px;margin-top:27px}.reading h2{font-size:14px}.reading p{margin:5px 0 0;font-size:12px;color:var(--muted)}.reading a{color:var(--accent)}.toc{position:sticky;top:65px;align-self:start;padding-top:43px;font-size:12px}.toc strong{font-size:12px;font-weight:600}.toc-links{border-left:1px solid var(--line);margin-top:12px;padding-left:14px;display:grid;gap:10px;color:var(--muted)}.toc-note{border-top:1px solid var(--line);margin-top:27px;padding-top:16px;color:var(--muted);line-height:1.9}.toc-note a{display:inline-block;margin-top:7px;color:var(--accent)}footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;margin-top:30px;color:var(--muted);font-size:11px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+:root {
+  color-scheme: light;
+  --font-editorial: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STZhongsong", Georgia, "Iowan Old Style", "PingFang SC", "Microsoft YaHei", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --bg: #faf9f5;
+  --bg-soft: #f3f1e8;
+  --nav-bg: rgba(250, 249, 245, 0.92);
+  --ink: #141413;
+  --muted: #5e5d59;
+  --faint: #87857e;
+  --line: #e5e2d8;
+  --line-strong: #d5d1c5;
+  --accent: #c96442;
+  --accent-hover: #b35232;
+  --accent-soft: rgba(201, 100, 66, 0.1);
+  --selection-bg: rgba(201, 100, 66, 0.18);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #161614;
+  --bg-soft: #1f1e1b;
+  --nav-bg: rgba(22, 22, 20, 0.92);
+  --ink: #eeede7;
+  --muted: #b4b1a8;
+  --faint: #88857c;
+  --line: #2d2c28;
+  --line-strong: #4a4841;
+  --accent: #d98a6c;
+  --accent-hover: #e5a085;
+  --accent-soft: rgba(217, 138, 108, 0.14);
+  --selection-bg: rgba(217, 138, 108, 0.24);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 1060px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15.5px/1.85 var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Top Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 60px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar {
+  max-width: 1360px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  color: var(--accent);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.site-label {
+  padding-left: 12px;
+  margin-left: 3px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
+  font-size: 13.5px;
+}
+
+.topnav a {
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.topnav a:hover,
+.topnav a.active {
+  color: var(--accent);
+}
+
+.topnav a.active {
+  font-weight: 550;
+}
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.nav-pill {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 11px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-pill:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.docs-button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink) !important;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.docs-button:hover {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+  background: var(--accent-soft);
+}
+
+/* Editorial Single-Column Canvas */
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 32px 56px;
+}
+
+.masthead {
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-editorial);
+  font-size: 36px;
+  line-height: 1.26;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.9;
+  max-width: 660px;
+}
+
+.entry-strip {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.entry-strip .arrow-mark {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.entry-strip a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 100, 66, 0.35);
+  text-underline-offset: 4px;
+}
+
+.entry-strip a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent);
+}
+
+/* Topic Filter Tabs */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.filter-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 10px 2px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.filter-tab:hover {
+  color: var(--ink);
+}
+
+.filter-tab.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.filter-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.feed-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+/* Publication Feed */
+.post-feed {
+  display: block;
+}
+
+.post-item {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.post-item[hidden] {
+  display: none;
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.post-meta time {
+  color: var(--faint);
+}
+
+.post-tag {
+  color: var(--accent);
+  font-size: 11.5px;
+}
+
+.post-body h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-editorial);
+  font-size: 19px;
+  line-height: 1.42;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.post-item:hover .post-body h2 {
+  color: var(--accent);
+}
+
+.post-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Quiet Practice Strip */
+.notes-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 32px;
+  padding: 18px 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.notes-strip h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-editorial);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.notes-strip p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.notes-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  font-size: 13.5px;
+}
+
+.notes-actions a {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.notes-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Minimal Footer */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+footer a {
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
 </style>
 </head>
 <body>
-<header><div class="topbar"><a class="brand" href="/" aria-label="cschengliang 首页"><span class="brand-mark" aria-hidden="true">✳</span>cschengliang <span class="site-label">技术博客</span></a><nav class="topnav" aria-label="主导航"><a class="active" href="/" aria-current="page">概述</a><a href="/docs/blog/">文章</a><a href="/docs/notes/">实践记录</a><a href="https://github.com/cschengliang">GitHub ↗</a><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">深色</button><a class="docs-button" href="/docs/">进入文档 →</a></nav></div></header>
-<div class="layout">
-<aside class="sidebar"><nav aria-label="内容分类"><div class="nav-group"><p class="nav-label">开始阅读</p><a class="current" href="/" aria-current="page">概述</a><a href="/docs/guide/getting-started.html">快速开始</a><a href="/docs/blog/">全部文章</a></div><div class="nav-group"><p class="nav-label">Android Framework</p><a href="#system">系统日志与问题定位</a><a href="#input">输入与图形系统</a><a href="#binder">Binder IPC</a></div><div class="nav-group"><p class="nav-label">源码阅读</p><a href="/docs/blog/android-binder-guide.html">Binder.java</a><a href="/docs/blog/android-ibinder-guide.html">IBinder.java</a></div><div class="nav-group"><p class="nav-label">笔记与实践</p><a href="/docs/notes/">实践记录</a><a href="https://github.com/cschengliang">GitHub 仓库 ↗</a></div></nav><div class="small">学习、记录与实践。<br>把问题读懂，把过程记下来。</div></aside>
-<main id="main-content"><div class="breadcrumb">技术博客<span>/</span>概述</div><div class="intro"><div class="eyebrow">学习笔记 / ENGINEERING NOTES</div><h1>从源码出发，理解系统。</h1><p class="lead">你好，我是 cschengliang。这里记录 Android Framework、Binder IPC<br>与系统调试中的理解和实践，让每一次探索都留下可以回看的线索。</p><div class="topic-tags"><span class="tag">Android Framework</span><span class="tag">源码阅读</span><span class="tag">系统调试</span></div></div>
-<div class="notice"><span class="icon" aria-hidden="true">↳</span><span>第一次来？从 <a href="/docs/blog/android-binder-proxy-stub-thread.html">Binder、Proxy、Stub 与线程</a> 开始，建立跨进程调用的整体认识。</span></div>
-<section id="system"><div class="section-heading"><h2>系统日志与问题定位</h2><span class="count">02 篇</span></div><a class="article" href="/docs/blog/eventlogref.html"><div class="article-head"><h3>Android EventLog 参考</h3><span class="arrow" aria-hidden="true">↗</span></div><p>按功能整理日志标签、字段含义与触发流程，便于源码检索和问题定位。</p></a><a class="article" href="/docs/blog/eventlog-scenarios.html"><div class="article-head"><h3>Android EventLog 场景索引</h3><span class="arrow" aria-hidden="true">↗</span></div><p>从启动、Activity、ANR、输入和性能场景出发，快速找到需要的事件。</p></a></section>
-<section id="input"><div class="section-heading"><h2>输入与图形系统</h2><span class="count">02 篇</span></div><a class="article" href="/docs/blog/input-dispatcher-to-view-click.html"><div class="article-head"><h3>触摸事件：从 InputDispatcher 到 View 点击回调</h3><span class="arrow" aria-hidden="true">↗</span></div><p>沿着系统分发、应用主线程到 OnClickListener，梳理触摸事件的完整链路。</p></a><a class="article" href="/docs/blog/surfacecontrol-registry-debugging.html"><div class="article-head"><h3>SurfaceControlRegistry 调试指南</h3><span class="arrow" aria-hidden="true">↗</span></div><p>SurfaceControl 对象统计、Transaction 调用栈追踪，以及常见调试误区。</p></a></section>
-<section id="binder"><div class="section-heading"><h2>Binder IPC 与源码阅读</h2><span class="count">04 篇</span></div><a class="article" href="/docs/blog/android-binder-proxy-stub-thread.html"><div class="article-head"><h3>Binder、Proxy、Stub 与 Binder 线程</h3><span class="arrow" aria-hidden="true">↗</span></div><p>从 AIDL 和 PackageManager 调用链理解跨进程调用的线程关系。</p></a><a class="article" href="/docs/blog/binder-priority-inheritance.html"><div class="article-head"><h3>Binder 同步调用的优先级继承机制</h3><span class="arrow" aria-hidden="true">↗</span></div><p>同步事务中的优先级继承、调度策略限制，以及事务结束后的恢复过程。</p></a><a class="article" href="/docs/blog/android-binder-guide.html"><div class="article-head"><h3>Binder.java 源码导读</h3><span class="arrow" aria-hidden="true">↗</span></div><p>本地对象、事务入口、调用身份与调试扩展。</p></a><a class="article" href="/docs/blog/android-ibinder-guide.html"><div class="article-head"><h3>IBinder.java 源码导读</h3><span class="arrow" aria-hidden="true">↗</span></div><p>Binder 对象的基础协议、死亡监听与生命周期管理。</p></a></section>
-<section class="reading" id="notes"><h2>把实践整理成可以复用的知识</h2><p>项目过程、技术尝试和解决问题时留下的思路，都收在 <a href="/docs/notes/">实践记录 →</a></p></section>
-<footer><span>© 2026 cschengliang</span><span><a href="/docs/about.html">关于</a> · <a href="https://github.com/cschengliang">在 GitHub 上交流 ↗</a></span></footer></main>
-<aside class="toc" aria-label="本页目录"><strong>本页目录</strong><nav class="toc-links"><a href="#system">系统日志与问题定位</a><a href="#input">输入与图形系统</a><a href="#binder">Binder IPC 与源码阅读</a><a href="#notes">实践记录</a></nav><div class="toc-note">专注技术，持续记录。<br>在文档站搜索更多内容。<br><a href="/docs/blog/">浏览全部文章 →</a></div></aside>
-</div>
+<header>
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="cschengliang 首页">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>cschengliang</span>
+      <span class="site-label">技术博客</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="active" href="/" aria-current="page">首页</a>
+      <a href="/docs/blog/">文章</a>
+      <a href="/docs/notes/">实践记录</a>
+      <a href="/docs/about.html">关于</a>
+      <a href="https://github.com/cschengliang" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <div class="nav-tools">
+        <button type="button" class="nav-pill" id="theme-toggle" aria-pressed="false">深色</button>
+        <a class="docs-button" href="/docs/">进入文档 →</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="masthead" aria-label="站点简介">
+    <div class="eyebrow">ANDROID FRAMEWORK · BINDER IPC · 系统调试</div>
+    <h1>从源码出发，理解系统。</h1>
+    <p class="lead">你好，我是 cschengliang。这里收录 Android Framework、Binder IPC、开机性能优化与系统调试的长文笔记，为源码阅读留下可回看的线索。</p>
+    <div class="entry-strip">
+      <span class="arrow-mark" aria-hidden="true">↳</span>
+      <span>第一次来？推荐从 <a href="/docs/blog/android-binder-proxy-stub-thread.html">Binder、Proxy、Stub 与 Binder 线程</a> 或 <a href="/docs/blog/performance/android-boot-process.html">图解 Android 开机过程</a> 开始。</span>
+    </div>
+  </section>
+
+  <div class="filter-bar">
+    <div class="filter-tabs" role="tablist" aria-label="按主题筛选文章">
+      <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">全部 (11)</button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="performance">性能优化</button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="binder">Binder IPC</button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="eventlog">系统日志</button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="input">输入与图形</button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="source">源码准备</button>
+    </div>
+    <span class="feed-count" id="feed-count">共 11 篇</span>
+  </div>
+
+  <div class="post-feed" id="post-feed">
+    <a class="post-item" data-topic="performance" href="/docs/blog/performance/android-boot-process.html">
+      <div class="post-meta">
+        <time datetime="2026-10-13">2026-10-13</time>
+        <span class="post-tag">性能优化</span>
+      </div>
+      <div class="post-body">
+        <h2>图解 Android 开机过程</h2>
+        <p>用交互流程图、进程关系图和应用启动链路，理解 Android 从上电到桌面的开机过程与 Trace 观察边界。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="performance" href="/docs/blog/performance/android-boot-trace.html">
+      <div class="post-meta">
+        <time datetime="2026-10-12">2026-10-12</time>
+        <span class="post-tag">性能优化</span>
+      </div>
+      <div class="post-body">
+        <h2>抓取安卓开机 Trace</h2>
+        <p>基于系统预置的 Perfetto 开机录制服务，整理配置推送、触发机制、导出查看与常见排查问题。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="source" href="/docs/blog/qualcomm-android-source-download.html">
+      <div class="post-meta">
+        <time datetime="2026-10-11">2026-10-11</time>
+        <span class="post-tag">源码准备</span>
+      </div>
+      <div class="post-body">
+        <h2>高通安卓源码获取方法</h2>
+        <p>高通 Android 公开平台源码仓库地址，以及完整克隆与指定版本浅克隆的常用操作。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="input" href="/docs/blog/surfacecontrol-registry-debugging.html">
+      <div class="post-meta">
+        <time datetime="2026-08-31">2026-08-31</time>
+        <span class="post-tag">输入与图形</span>
+      </div>
+      <div class="post-body">
+        <h2>SurfaceControlRegistry 调试指南</h2>
+        <p>梳理 SurfaceControl 对象统计、Transaction 调用栈追踪能力，以及图形调试中的常见误区。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="input" href="/docs/blog/input-dispatcher-to-view-click.html">
+      <div class="post-meta">
+        <time datetime="2026-08-30">2026-08-30</time>
+        <span class="post-tag">输入与图形</span>
+      </div>
+      <div class="post-body">
+        <h2>触摸事件：从 InputDispatcher 到 View 点击回调</h2>
+        <p>基于 AOSP16 源码，沿着系统输入分发、应用主线程到 OnClickListener 梳理触摸事件的完整链路。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="binder" href="/docs/blog/binder-priority-inheritance.html">
+      <div class="post-meta">
+        <time datetime="2026-08-30">2026-08-30</time>
+        <span class="post-tag">Binder IPC</span>
+      </div>
+      <div class="post-body">
+        <h2>Binder 同步调用的优先级继承机制</h2>
+        <p>解析同步事务中的线程优先级继承、调度策略限制，以及内核在事务结束后的恢复流程。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="eventlog" href="/docs/blog/eventlog-scenarios.html">
+      <div class="post-meta">
+        <time datetime="2026-08-30">2026-08-30</time>
+        <span class="post-tag">系统日志</span>
+      </div>
+      <div class="post-body">
+        <h2>Android EventLog 场景索引</h2>
+        <p>从启动、Activity、ANR、输入、网络和性能场景出发，快速定位日常排查需要的日志事件。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="eventlog" href="/docs/blog/eventlogref.html">
+      <div class="post-meta">
+        <time datetime="2026-08-30">2026-08-30</time>
+        <span class="post-tag">系统日志</span>
+      </div>
+      <div class="post-body">
+        <h2>Android EventLog 参考</h2>
+        <p>按功能分类整理 EventLog 标签、字段含义与源码触发流程，覆盖 Activity、Car、安全与运行时。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="binder" href="/docs/blog/android-binder-proxy-stub-thread.html">
+      <div class="post-meta">
+        <time datetime="2026-08-28">2026-08-28</time>
+        <span class="post-tag">Binder IPC</span>
+      </div>
+      <div class="post-body">
+        <h2>Binder、Proxy、Stub 与 Binder 线程</h2>
+        <p>从 AIDL 生成代码与 PackageManager 调用链入手，理解跨进程调用的线程与对象分工。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="binder" href="/docs/blog/android-binder-guide.html">
+      <div class="post-meta">
+        <time datetime="2026-08-28">2026-08-28</time>
+        <span class="post-tag">Binder IPC</span>
+      </div>
+      <div class="post-body">
+        <h2>Binder.java 源码导读</h2>
+        <p>深入分析 Binder 本地对象、事务入口、调用身份校验与 Framework 层调试扩展。</p>
+      </div>
+    </a>
+
+    <a class="post-item" data-topic="binder" href="/docs/blog/android-ibinder-guide.html">
+      <div class="post-meta">
+        <time datetime="2026-08-28">2026-08-28</time>
+        <span class="post-tag">Binder IPC</span>
+      </div>
+      <div class="post-body">
+        <h2>IBinder.java 源码导读</h2>
+        <p>理解 Binder 对象的基础协议、事务传输约定、死亡监听与生命周期管理机制。</p>
+      </div>
+    </a>
+  </div>
+
+  <section class="notes-strip" aria-label="更多专栏">
+    <div>
+      <h2>实践记录与文档站</h2>
+      <p>项目过程、工具配置与排查线索收在实践记录，文档站支持全文搜索与专注阅读模式。</p>
+    </div>
+    <div class="notes-actions">
+      <a href="/docs/notes/">实践记录 →</a>
+      <a href="/docs/blog/">全部文章与站内检索 →</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 cschengliang</span>
+    <span><a href="/docs/about.html">关于</a> · <a href="https://github.com/cschengliang" target="_blank" rel="noreferrer">在 GitHub 上交流 ↗</a></span>
+  </footer>
+</main>
+
 <script>
 (function () {
   var key = 'vitepress-theme-appearance'
@@ -70,23 +683,48 @@
   function paint() {
     var dark = isDark()
     document.documentElement.classList.toggle('dark', dark)
-    if (themeColor) themeColor.setAttribute('content', dark ? '#1a1918' : '#fdfdfb')
+    if (themeColor) themeColor.setAttribute('content', dark ? '#161614' : '#faf9f5')
     if (button) {
       button.textContent = dark ? '浅色' : '深色'
       button.setAttribute('aria-pressed', dark ? 'true' : 'false')
       button.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式')
     }
   }
-  button.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark'
-    var stored = next === (systemDark() ? 'dark' : 'light') ? 'auto' : next
-    localStorage.setItem(key, stored)
-    paint()
-  })
+  if (button) {
+    button.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark'
+      var stored = next === (systemDark() ? 'dark' : 'light') ? 'auto' : next
+      try {
+        localStorage.setItem(key, stored)
+      } catch (e) {}
+      paint()
+    })
+  }
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
     if (readMode() === 'auto') paint()
   })
   paint()
+
+  var tabs = document.querySelectorAll('.filter-tab')
+  var posts = document.querySelectorAll('.post-item')
+  var countEl = document.getElementById('feed-count')
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var filter = tab.getAttribute('data-filter')
+      var visible = 0
+      tabs.forEach(function (t) {
+        var active = t === tab
+        t.classList.toggle('active', active)
+        t.setAttribute('aria-selected', active ? 'true' : 'false')
+      })
+      posts.forEach(function (post) {
+        var show = filter === 'all' || post.getAttribute('data-topic') === filter
+        post.hidden = !show
+        if (show) visible++
+      })
+      if (countEl) countEl.textContent = '共 ' + visible + ' 篇'
+    })
+  })
 })()
 </script>
 </body>

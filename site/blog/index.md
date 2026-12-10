@@ -44,6 +44,8 @@ description: Android Framework、Binder IPC 与系统源码阅读文章目录，
   记录 Android 性能分析、问题定位与优化实践。
 - [图解 Android 开机过程](/blog/performance/android-boot-process)<br>
   用交互图示理解启动主线、进程关系和应用启动流程。
+- [抓取安卓开机 Trace](/blog/performance/android-boot-trace)<br>
+  使用 Perfetto 录制开机过程，导出 Trace 并查看系统服务启动耗时。
 
 ::: tip 阅读建议
 建议先阅读 Proxy、Stub 与 Binder 线程一文，再结合 `Binder.java` 和 `IBinder.java` 源码导读深入理解 Framework 实现。

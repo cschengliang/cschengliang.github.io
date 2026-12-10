@@ -27,7 +27,7 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
-    ['meta', { name: 'theme-color', content: '#fdfdfb' }],
+    ['meta', { name: 'theme-color', content: '#faf9f5' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'cschengliang Docs' }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
