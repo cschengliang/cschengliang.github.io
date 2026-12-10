@@ -5,36 +5,11 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const { page, frontmatter, isDark } = useData()
 
-const FOCUS_KEY = 'site-focus-reading'
-const focusReading = ref(false)
 const progress = ref(0)
 const showProgress = ref(false)
 
 function toggleTheme() {
   isDark.value = !isDark.value
-}
-
-function applyFocusClass(enabled: boolean) {
-  if (typeof document === 'undefined') return
-  document.documentElement.classList.toggle('focus-reading', enabled)
-}
-
-function toggleFocus() {
-  focusReading.value = !focusReading.value
-  applyFocusClass(focusReading.value)
-  try {
-    localStorage.setItem(FOCUS_KEY, focusReading.value ? '1' : '0')
-  } catch {}
-}
-
-function openSearch() {
-  if (typeof document === 'undefined') return
-  const button = document.querySelector<HTMLButtonElement>('.VPNavBarSearch button')
-  if (button) {
-    button.click()
-    return
-  }
-  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))
 }
 
 function updateProgress() {
@@ -67,10 +42,8 @@ const articleMeta = computed(() => {
   if (!path.startsWith('blog/') || path.endsWith('index.md')) return null
 
   let category = '技术博客'
-  let categoryLink = '/'
   if (path.startsWith('blog/eventlogref-')) {
     category = 'EventLog 参考'
-    categoryLink = '/docs/blog/eventlogref.html'
   } else if (path.startsWith('blog/performance/')) {
     category = '性能优化'
   } else if (path.includes('eventlog')) {
@@ -85,7 +58,6 @@ const articleMeta = computed(() => {
 
   return {
     category,
-    categoryLink,
     date: formatDate(frontmatter.value.date)
   }
 })
@@ -111,10 +83,6 @@ watch(
 )
 
 onMounted(() => {
-  try {
-    focusReading.value = localStorage.getItem(FOCUS_KEY) === '1'
-  } catch {}
-  applyFocusClass(focusReading.value)
   updateProgress()
   window.addEventListener('scroll', updateProgress, { passive: true })
   window.addEventListener('resize', updateProgress, { passive: true })
@@ -142,51 +110,25 @@ onUnmounted(() => {
           <span>cschengliang</span>
           <span class="site-label">技术博客</span>
         </a>
-        <nav class="site-topnav" aria-label="主导航">
-          <a href="/">首页</a>
-          <a href="https://github.com/cschengliang" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <div class="nav-tools">
-            <button
-              type="button"
-              class="nav-pill"
-              title="搜索文章 (Ctrl+K)"
-              aria-label="搜索文章"
-              @click="openSearch"
-            >
-              搜索
-            </button>
-            <button
-              type="button"
-              class="nav-pill"
-              :class="{ active: focusReading }"
-              :aria-pressed="focusReading"
-              :aria-label="focusReading ? '退出专注阅读模式' : '开启专注阅读模式'"
-              @click="toggleFocus"
-            >
-              {{ focusReading ? '退出专注' : '专注' }}
-            </button>
-            <button
-              type="button"
-              class="nav-pill"
-              :aria-pressed="isDark"
-              :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
-              @click="toggleTheme"
-            >
-              {{ isDark ? '浅色' : '深色' }}
-            </button>
-          </div>
-        </nav>
+        <button
+          type="button"
+          class="nav-pill theme-toggle"
+          :aria-pressed="isDark"
+          :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
+          @click="toggleTheme"
+        >
+          {{ isDark ? '浅色' : '深色' }}
+        </button>
       </div>
     </template>
 
     <template #doc-before>
       <div v-if="articleMeta" class="doc-editorial-meta">
-        <a class="meta-category" :href="articleMeta.categoryLink">{{ articleMeta.category }}</a>
+        <span class="meta-category">{{ articleMeta.category }}</span>
         <template v-if="articleMeta.date">
           <span class="meta-sep" aria-hidden="true">·</span>
           <time :datetime="articleMeta.date">{{ articleMeta.date }}</time>
         </template>
-        <a class="meta-back" href="/">← 返回首页</a>
       </div>
     </template>
   </DefaultTheme.Layout>

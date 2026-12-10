@@ -37,6 +37,12 @@ export default defineConfig({
     if (pageData.frontmatter.sidebar === undefined) {
       pageData.frontmatter.sidebar = false
     }
+    if (pageData.frontmatter.prev === undefined) {
+      pageData.frontmatter.prev = false
+    }
+    if (pageData.frontmatter.next === undefined) {
+      pageData.frontmatter.next = false
+    }
   },
   transformHead({ pageData }) {
     const title = pageData.title || 'cschengliang Docs'
@@ -58,59 +64,13 @@ export default defineConfig({
   },
   themeConfig: {
     siteTitle: 'cschengliang',
-    nav: [
-      { text: 'GitHub', link: 'https://github.com/cschengliang' }
-    ],
-    sidebar: {
-      '/': [
-        {
-          text: '技术博客',
-          items: [
-            { text: '高通安卓源码获取方法', link: '/blog/qualcomm-android-source-download' },
-            {
-              text: 'Android EventLog 参考',
-              link: '/blog/eventlogref',
-              collapsed: false,
-              items: [
-                { text: 'Activity / Window / 进程', link: '/blog/eventlogref-activity' },
-                { text: 'Automotive / Car', link: '/blog/eventlogref-automotive' },
-                { text: 'Security / Telephony / 连接', link: '/blog/eventlogref-security' },
-                { text: 'UI / Input / Notification', link: '/blog/eventlogref-ui' },
-                { text: 'Framework Core / Runtime', link: '/blog/eventlogref-framework' }
-              ]
-            },
-            { text: 'Android EventLog 场景索引', link: '/blog/eventlog-scenarios' },
-            { text: 'SurfaceControlRegistry 调试指南', link: '/blog/surfacecontrol-registry-debugging' },
-            { text: '触摸事件：InputDispatcher 到 View', link: '/blog/input-dispatcher-to-view-click' },
-            { text: 'Binder 同步调用优先级继承', link: '/blog/binder-priority-inheritance' },
-            { text: 'Binder：Proxy、Stub 与线程', link: '/blog/android-binder-proxy-stub-thread' },
-            { text: 'Binder.java 源码导读', link: '/blog/android-binder-guide' },
-            { text: 'IBinder.java 源码导读', link: '/blog/android-ibinder-guide' }
-          ]
-        },
-        {
-          text: '性能优化',
-          items: [
-            { text: '图解 Android 开机过程', link: '/blog/performance/android-boot-process' },
-            { text: '抓取安卓开机 Trace', link: '/blog/performance/android-boot-trace' }
-          ]
-        }
-      ]
-    },
-    search: {
-      provider: 'local'
-    },
+    nav: [],
     outline: {
       label: '本页目录',
       level: [2, 3]
     },
     footer: {
-      message: '© 2026 cschengliang',
-      copyright: '<a href="/">返回首页</a> · <a href="https://github.com/cschengliang">GitHub ↗</a>'
-    },
-    docFooter: {
-      prev: '上一页',
-      next: '下一页'
+      message: '© 2026 cschengliang'
     },
     lastUpdated: {
       text: '最后更新于'
