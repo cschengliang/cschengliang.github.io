@@ -10,10 +10,6 @@ const focusReading = ref(false)
 const progress = ref(0)
 const showProgress = ref(false)
 
-function active(dir: string) {
-  return page.value.relativePath.startsWith(`${dir}/`)
-}
-
 function toggleTheme() {
   isDark.value = !isDark.value
 }
@@ -71,13 +67,12 @@ const articleMeta = computed(() => {
   if (!path.startsWith('blog/') || path.endsWith('index.md')) return null
 
   let category = '技术博客'
-  let categoryLink = '/docs/blog/'
-  if (path.startsWith('blog/performance/')) {
-    category = '性能优化'
-    categoryLink = '/docs/blog/performance/'
-  } else if (path.startsWith('blog/eventlogref-')) {
+  let categoryLink = '/'
+  if (path.startsWith('blog/eventlogref-')) {
     category = 'EventLog 参考'
     categoryLink = '/docs/blog/eventlogref.html'
+  } else if (path.startsWith('blog/performance/')) {
+    category = '性能优化'
   } else if (path.includes('eventlog')) {
     category = '系统日志'
   } else if (path.includes('binder')) {
@@ -145,13 +140,10 @@ onUnmounted(() => {
         <a class="brand" href="/">
           <span class="brand-mark" aria-hidden="true">✳</span>
           <span>cschengliang</span>
-          <span class="site-label">{{ active('notes') ? '实践记录' : '技术博客' }}</span>
+          <span class="site-label">技术博客</span>
         </a>
         <nav class="site-topnav" aria-label="主导航">
           <a href="/">首页</a>
-          <a href="/docs/blog/" :class="{ active: active('blog') }">文章</a>
-          <a href="/docs/notes/" :class="{ active: active('notes') }">实践记录</a>
-          <a href="/docs/about.html" :class="{ active: page.relativePath === 'about.md' }">关于</a>
           <a href="https://github.com/cschengliang" target="_blank" rel="noreferrer">GitHub ↗</a>
           <div class="nav-tools">
             <button
@@ -194,12 +186,8 @@ onUnmounted(() => {
           <span class="meta-sep" aria-hidden="true">·</span>
           <time :datetime="articleMeta.date">{{ articleMeta.date }}</time>
         </template>
-        <a class="meta-back" href="/docs/blog/">全部文章</a>
+        <a class="meta-back" href="/">← 返回首页</a>
       </div>
-    </template>
-
-    <template #sidebar-nav-after>
-      <p class="sidebar-note">学习、记录与实践。<br>把问题读懂，把过程记下来。</p>
     </template>
   </DefaultTheme.Layout>
 </template>

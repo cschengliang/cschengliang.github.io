@@ -12,4 +12,4 @@
 - 推送到 `main` 后，GitHub Actions 自动部署
 - 不要提交 `docs/`（构建产物）
 
-- 新文章放在 `site/blog/`，并在 `site/.vitepress/config.mts` 注册侧栏入口
+- 新文章放在 `site/blog/`，并在 `index.html` 与 `site/.vitepress/config.mts` 注册入口与上下篇顺序

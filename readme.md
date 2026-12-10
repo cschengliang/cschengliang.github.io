@@ -2,9 +2,9 @@
 
 这是 `cschengliang` 的 GitHub Pages 文档站点，使用 VitePress 构建。
 
-站点地址：<https://cschengliang.github.io/docs/>
+站点地址：<https://cschengliang.github.io/>
 
-根路径 `/` 是手写首页 `index.html`；`/docs/` 是 VitePress 站点。发布由 GitHub Actions 构建并部署，不再从 `main` 分支根目录直接托管仓库文件。
+根路径 `/` 是手写首页 `index.html`；`/docs/blog/` 下的文章内容页由 VitePress 构建（访问 `/docs/` 或 `/docs/blog/` 会自动跳转到 `/`）。发布由 GitHub Actions 构建并部署，不再从 `main` 分支根目录直接托管仓库文件。
 
 ## 克隆后开始使用
 
@@ -43,8 +43,8 @@ npm.cmd run pages:assemble
 
 1. 将 Markdown 文件放到 `site/blog/`，保留原文内容；文件开头添加 VitePress
    frontmatter（至少包含 `title` 和 `description`）。
-2. 在 `site/blog/index.md` 增加文章入口，并在
-   `site/.vitepress/config.mts` 的博客 sidebar 中增加导航项。
+2. 在 `index.html` 增加文章入口，并在
+   `site/.vitepress/config.mts` 中注册上一页/下一页导航项。
 3. 如果文章引用本机 AOSP 源码，将本地路径改为可访问的
    `android.googlesource.com` 链接；不要把整套 AOSP 源码复制进本站。
 4. 执行 `npm.cmd run docs:build`，确认构建成功。

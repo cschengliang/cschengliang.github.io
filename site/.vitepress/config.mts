@@ -34,11 +34,7 @@ export default defineConfig({
     ['meta', { name: 'twitter:card', content: 'summary' }]
   ],
   transformPageData(pageData) {
-    if (
-      pageData.relativePath.startsWith('blog/') &&
-      !pageData.relativePath.endsWith('index.md') &&
-      pageData.frontmatter.sidebar === undefined
-    ) {
+    if (pageData.frontmatter.sidebar === undefined) {
       pageData.frontmatter.sidebar = false
     }
   },
@@ -63,51 +59,13 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'cschengliang',
     nav: [
-      { text: '概述', link: '/' },
-      { text: '文章', link: '/blog/' },
-      { text: '实践记录', link: '/notes/' },
-      { text: '关于', link: '/about' },
       { text: 'GitHub', link: 'https://github.com/cschengliang' }
     ],
     sidebar: {
-      '/notes/': [
-        {
-          text: '实践记录',
-          items: [
-            { text: '实践首页', link: '/notes/' },
-            { text: '记录说明', link: '/notes/overview' }
-          ]
-        },
-        {
-          text: '内容方向',
-          items: [
-            { text: '前端与静态网站', link: '/notes/#web' },
-            { text: '开发工具与工作流', link: '/notes/#tools' },
-            { text: '项目问题排查', link: '/notes/#debugging' },
-            { text: '可复用的解决方案', link: '/notes/#solutions' }
-          ]
-        },
-        {
-          text: '站点导航',
-          items: [
-            { text: '技术博客', link: '/blog/' },
-            { text: '性能优化', link: '/blog/performance/' }
-          ]
-        }
-      ],
       '/': [
-        {
-          text: '开始使用',
-          items: [
-            { text: '概述', link: '/' },
-            { text: '快速开始', link: '/guide/getting-started' },
-            { text: '关于', link: '/about' }
-          ]
-        },
         {
           text: '技术博客',
           items: [
-            { text: '博客首页', link: '/blog/' },
             { text: '高通安卓源码获取方法', link: '/blog/qualcomm-android-source-download' },
             {
               text: 'Android EventLog 参考',
@@ -133,15 +91,8 @@ export default defineConfig({
         {
           text: '性能优化',
           items: [
-            { text: '专栏首页', link: '/blog/performance/' },
             { text: '图解 Android 开机过程', link: '/blog/performance/android-boot-process' },
             { text: '抓取安卓开机 Trace', link: '/blog/performance/android-boot-trace' }
-          ]
-        },
-        {
-          text: '实践记录',
-          items: [
-            { text: '实践首页', link: '/notes/' }
           ]
         }
       ]
@@ -155,7 +106,7 @@ export default defineConfig({
     },
     footer: {
       message: '© 2026 cschengliang',
-      copyright: '<a href="/docs/about.html">关于</a> · <a href="https://github.com/cschengliang">在 GitHub 上交流 ↗</a>'
+      copyright: '<a href="/">返回首页</a> · <a href="https://github.com/cschengliang">GitHub ↗</a>'
     },
     docFooter: {
       prev: '上一页',
