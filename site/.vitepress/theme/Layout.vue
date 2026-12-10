@@ -75,6 +75,9 @@ const articleMeta = computed(() => {
   if (path.startsWith('blog/performance/')) {
     category = '性能优化'
     categoryLink = '/docs/blog/performance/'
+  } else if (path.startsWith('blog/eventlogref-')) {
+    category = 'EventLog 参考'
+    categoryLink = '/docs/blog/eventlogref.html'
   } else if (path.includes('eventlog')) {
     category = '系统日志'
   } else if (path.includes('binder')) {

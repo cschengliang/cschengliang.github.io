@@ -413,6 +413,31 @@ body {
   max-width: 860px !important;
 }
 
+@media (min-width: 960px) {
+  .VPDoc:not(.has-sidebar) .container {
+    max-width: 1080px !important;
+  }
+
+  .VPDoc:not(.has-sidebar) .content {
+    padding: 0 28px 104px !important;
+    max-width: 796px !important;
+  }
+
+  .VPDoc:not(.has-sidebar):not(.has-aside) .content {
+    max-width: 916px !important;
+  }
+}
+
+.VPDoc:not(.has-sidebar) .content-container {
+  max-width: 740px !important;
+  margin: 0 auto !important;
+}
+
+.VPDoc:not(.has-sidebar):not(.has-aside) .content-container {
+  max-width: 860px !important;
+  margin: 0 auto !important;
+}
+
 /* Focus Reading Mode */
 html.focus-reading .VPSidebar,
 html.focus-reading .VPDoc .aside {

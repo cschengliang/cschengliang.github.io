@@ -33,6 +33,15 @@ export default defineConfig({
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
     ['meta', { name: 'twitter:card', content: 'summary' }]
   ],
+  transformPageData(pageData) {
+    if (
+      pageData.relativePath.startsWith('blog/') &&
+      !pageData.relativePath.endsWith('index.md') &&
+      pageData.frontmatter.sidebar === undefined
+    ) {
+      pageData.frontmatter.sidebar = false
+    }
+  },
   transformHead({ pageData }) {
     const title = pageData.title || 'cschengliang Docs'
     const description = pageData.description || SITE_DESCRIPTION
