@@ -139,16 +139,6 @@ header {
   line-height: 1;
 }
 
-.site-label {
-  padding-left: 12px;
-  margin-left: 3px;
-  border-left: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-}
-
 .nav-pill {
   margin-left: auto;
   border: 1px solid var(--line);
@@ -355,7 +345,6 @@ footer a:hover {
     <a class="brand" href="/" aria-label="cschengliang 首页">
       <span class="brand-mark" aria-hidden="true">✳</span>
       <span>cschengliang</span>
-      <span class="site-label">技术博客</span>
     </a>
     <button type="button" class="nav-pill" id="theme-toggle" aria-pressed="false">深色</button>
   </div>
@@ -370,28 +359,17 @@ footer a:hover {
 
   <div class="filter-bar">
     <div class="filter-tabs" role="tablist" aria-label="按主题筛选文章">
-      <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">全部 (11)</button>
+      <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">全部 (10)</button>
       <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="performance">性能优化</button>
       <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="binder">Binder IPC</button>
       <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="eventlog">系统日志</button>
       <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="input">输入与图形</button>
       <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="source">源码准备</button>
     </div>
-    <span class="feed-count" id="feed-count">共 11 篇</span>
+    <span class="feed-count" id="feed-count">共 10 篇</span>
   </div>
 
   <div class="post-feed" id="post-feed">
-    <a class="post-item" data-topic="performance" href="/docs/blog/performance/android-boot-process.html">
-      <div class="post-meta">
-        <time datetime="2026-10-13">2026-10-13</time>
-        <span class="post-tag">性能优化</span>
-      </div>
-      <div class="post-body">
-        <h2>图解 Android 开机过程</h2>
-        <p>用交互流程图、进程关系图和应用启动链路，理解 Android 从上电到桌面的开机过程与 Trace 观察边界。</p>
-      </div>
-    </a>
-
     <a class="post-item" data-topic="performance" href="/docs/blog/performance/android-boot-trace.html">
       <div class="post-meta">
         <time datetime="2026-10-12">2026-10-12</time>

@@ -200,16 +200,6 @@ body {
   line-height: 1;
 }
 
-.site-label {
-  padding-left: 12px;
-  margin-left: 3px;
-  border-left: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-text-2);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-}
-
 .nav-pill {
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;

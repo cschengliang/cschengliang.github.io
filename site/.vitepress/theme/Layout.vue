@@ -108,7 +108,6 @@ onUnmounted(() => {
         <a class="brand" href="/" target="_self">
           <span class="brand-mark" aria-hidden="true">✳</span>
           <span>cschengliang</span>
-          <span class="site-label">技术博客</span>
         </a>
         <button
           type="button"
