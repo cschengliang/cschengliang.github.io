@@ -1,6 +1,6 @@
 ---
 title: 搭建一套方便调试的 Android 系统环境
-description: 在单台 Windows 电脑上通过 WSL2（Ubuntu 24.04）、Android Emulator 与 AI Agent，完成 LineageOS 23.2（Android 16）源码下载与模拟器镜像编译。
+description: 在单台 Windows 电脑上通过 WSL2（Ubuntu 24.04）、Android Emulator 与 AI Agent，完成 LineageOS 23.2（Android 16）源码下载、镜像编译与模拟器运行。
 date: 2026-12-11
 outline: deep
 ---
@@ -78,12 +78,11 @@ repo sync -c -j1 --fail-fast prebuilts/kernel-build-tools
 
 ## 四、模拟器下载
 
-运行镜像只需要 Windows 侧的 **Android Emulator** 和 **Platform-Tools（ADB）**，版本直接选最新稳定版即可，下面是 Google 官方直链（Windows x64）：
+默认本机已经配好 `adb`（在系统 `PATH` 里），运行镜像只需要在 Windows 侧下载最新稳定版的 **Android Emulator**（Windows x64）：
 
 - [Android Emulator（稳定版 37.3.10）](https://dl.google.com/android/repository/emulator-windows_x64-16970787.zip)
-- [Platform-Tools（稳定版 37.0.3）](https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip)（也可直接用 [最新版固定链接](https://dl.google.com/android/repository/platform-tools-latest-windows.zip)）
 
-下载后把两个压缩包解压到同一个 `sdk` 目录里（得到 `sdk\emulator` 和 `sdk\platform-tools`），同时确认 Windows 功能里已开启 **Windows 虚拟机监控程序平台（WHPX）**，后面就可以直接用来跑 WSL2 编出来的镜像了。
+下载后解压到便携目录的 `sdk` 下（得到 `sdk\emulator`），同时确认 Windows 功能里已开启 **Windows 虚拟机监控程序平台（WHPX）**，后面就可以直接用来跑 WSL2 编出来的镜像了。
 
 ## 五、Agent
 
@@ -114,3 +113,72 @@ mka emu_img_zip
 ```
 
 车机版产物在 `out/target/product/emulator_car64_x86_64/sdk-repo-linux-system-images.zip`。
+
+## 七、Windows 下运行编译镜像
+
+拿到 `sdk-repo-linux-system-images.zip` 后，直接从 WSL 复制到 Windows 的便携目录 `emu`（里面放了 `sdk\emulator` 和 `avd`）下解压即可：
+
+- 手机版：放到 `emu\sdk\system-images\android-36.1\lineage\` 下解压，得到 `x86_64\` 目录。
+- 车机版：放到 `emu\sdk\system-images\android-36.1\lineage_car\` 下解压，得到 `x86_64\` 目录，两套可以共存。
+
+接着在 `emu\avd\lineage23_phone.avd\config.ini` 里写入 AVD 配置（车机版只需把 `image.sysdir.1` 换掉，并改成 `tag.id=android-automotive`、`1408x792`、`160dpi` 横屏）：
+
+```ini
+AvdId=lineage23_phone
+avd.ini.encoding=UTF-8
+avd.ini.displayname=LineageOS 23.2 Phone
+image.sysdir.1=system-images\android-36.1\lineage\x86_64\
+tag.id=lineage
+tag.display=LineageOS
+abi.type=x86_64
+hw.cpu.arch=x86_64
+hw.cpu.ncore=6
+hw.ramSize=4096
+vm.heapSize=256
+disk.dataPartition.size=10G
+hw.lcd.width=1080
+hw.lcd.height=2400
+hw.lcd.density=420
+hw.initialOrientation=portrait
+hw.keyboard=yes
+hw.gpu.enabled=yes
+hw.gpu.mode=auto
+showDeviceFrame=no
+skin.dynamic=yes
+fastboot.forceColdBoot=yes
+target=android-36.1
+```
+
+然后把下面的启动脚本保存为 `emu\run-lineage.ps1`（自动生成 `.ini` 路径，不需要手改绝对路径；如果 Windows 开了 125% 或 150% 高 DPI 缩放，`QT_QPA_PLATFORM` 那一行可以避免画面放大裁切）：
+
+```powershell
+$avd = "lineage23_phone"
+
+$env:ANDROID_HOME = Join-Path $PSScriptRoot "sdk"
+$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+$env:ANDROID_AVD_HOME = Join-Path $PSScriptRoot "avd"
+$env:QT_QPA_PLATFORM = "windows:dpiawareness=0"
+
+$avdDir = Join-Path $env:ANDROID_AVD_HOME "$avd.avd"
+@(
+    "avd.ini.encoding=UTF-8"
+    "path=$avdDir"
+    "path.rel=avd\$avd.avd"
+    "target=android-36.1"
+    "AvdId=$avd"
+) | Set-Content -Encoding Ascii (Join-Path $env:ANDROID_AVD_HOME "$avd.ini")
+
+& (Join-Path $env:ANDROID_HOME "emulator\emulator.exe") -avd $avd -no-snapshot
+```
+
+执行 `.\run-lineage.ps1` 就能把刚编出来的 LineageOS 23.2 拉起来，首次冷启动大概 40~50 秒。启动后用 ADB 确认状态：
+
+```powershell
+adb devices
+adb shell getprop ro.lineage.version
+```
+
+日常调试还有两个实用提醒：
+
+- 需要往 `/system_ext` 推自编系统应用或改系统文件时，启动参数加上 `-writable-system`，并在模拟器「开发者选项 → 调试」里打开「Root 身份的调试」，之后就能正常 `adb root` 和 `adb remount`。
+- 改完系统设置需要重启模拟器时，直接关掉窗口再重新跑脚本，尽量少用 `adb reboot`（客机热重启偶尔会让 Windows 侧的 `gfxstream` 渲染管线错乱黑屏）。
